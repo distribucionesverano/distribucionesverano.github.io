@@ -97,12 +97,13 @@
   .hero-art{position:relative;aspect-ratio:1/1;max-width:460px;justify-self:end;width:100%}
   .sun-rays{position:absolute;inset:0;animation:spin 60s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
-  .crate-stack{position:absolute;inset:18%;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .crate-stack{position:absolute;inset:18%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px}
   .crate{background:var(--cream);border-radius:18px;box-shadow:0 20px 40px -20px rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--navy);font-weight:600;font-size:.85rem;transform:translateY(0);animation:float 6s ease-in-out infinite}
   .crate:nth-child(2){animation-delay:-1.5s}
   .crate:nth-child(3){animation-delay:-3s}
   .crate:nth-child(4){animation-delay:-4.5s}
-  .crate svg{width:46%;height:auto}
+  .crate{min-height:0;overflow:hidden}
+  .crate svg{width:42%;height:auto;aspect-ratio:1/1;flex:none}
   @keyframes float{50%{transform:translateY(-8px)}}
 
   /* Value strip */
@@ -332,7 +333,9 @@
     .hero-ctas{margin-top:24px}
     .hero-tags{margin-top:24px;gap:8px}
     .hero-tags span{font-size:.8rem;padding:6px 12px}
-    .hero-art{max-width:230px}
+    .hero-art{max-width:none;width:230px;height:230px;aspect-ratio:auto}
+    .crate-stack{gap:10px}
+    .crate{font-size:.78rem;gap:4px;border-radius:14px}
 
     .strip-item{padding:16px 4px;gap:14px}
     .strip-item .ic{width:40px;height:40px}
