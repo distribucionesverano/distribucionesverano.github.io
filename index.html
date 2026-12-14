@@ -143,6 +143,52 @@
   .t-green{background:#e0f2e9;color:#1f7a4d}
   .products-note{margin-top:28px;color:var(--muted);font-size:.95rem;text-align:center}
 
+  /* Gallery */
+  .gallery{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr;gap:14px;margin-bottom:64px}
+  .gallery figure{position:relative;margin:0;border-radius:18px;overflow:hidden;aspect-ratio:3/4;background:var(--sand)}
+  .gallery figure.wide{aspect-ratio:auto}
+  .gallery img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .gallery figure:hover img{transform:scale(1.05)}
+  .gallery figcaption{position:absolute;left:10px;bottom:10px;right:10px;background:rgba(20,33,61,.82);color:#fff;font-size:.8rem;font-weight:600;padding:6px 10px;border-radius:10px;width:fit-content}
+
+  /* Catalog */
+  .catalog{background:var(--white);border:1px solid var(--line);border-radius:28px;padding:40px}
+  .cat-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:22px}
+  .cat-head h3{font-size:1.9rem;margin-bottom:6px}
+  .cat-head p{color:var(--muted);font-size:.98rem}
+  .search{position:relative;flex:0 1 360px;min-width:240px}
+  .search svg{position:absolute;left:14px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:var(--muted)}
+  .search input{width:100%;padding:14px 16px 14px 44px;font-size:16px;border-radius:999px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:26px;scrollbar-width:thin}
+  .chip{flex:none;font:inherit;font-size:.9rem;font-weight:600;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+  .chip span{opacity:.6;font-weight:500;margin-left:4px}
+  .chip:hover{border-color:var(--sun)}
+  .chip[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .chip:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+  .cat-grid{columns:3 300px;column-gap:22px}
+  .cat-block{break-inside:avoid;margin-bottom:22px;border:1px solid var(--line);border-radius:18px;padding:20px 20px 10px;background:var(--cream)}
+  .cat-block h4{display:flex;align-items:center;gap:10px;font-family:Fraunces,Georgia,serif;font-size:1.2rem;color:var(--navy);margin-bottom:10px}
+  .cat-block h4 i{font-style:normal;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none}
+  .cat-block h4 i svg{width:20px;height:20px}
+  .cat-block h4 small{margin-left:auto;font-family:Inter,sans-serif;font-size:.78rem;font-weight:600;color:var(--muted)}
+  .cat-block ul{list-style:none}
+  .cat-block li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px dashed var(--line);font-size:.94rem}
+  .cat-block li:first-child{border-top:0}
+  .cat-block li .nm{flex:1;line-height:1.35}
+  .cat-block li .fm{display:inline-block;margin-left:6px;font-size:.76rem;font-weight:600;color:#8a5a2b;background:#f3e6d8;border-radius:6px;padding:1px 7px;white-space:nowrap}
+  .add{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--navy);font-size:1.2rem;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .2s,border-color .2s,transform .15s}
+  .add:hover{border-color:var(--sun);transform:scale(1.08)}
+  .add[aria-pressed=true]{background:var(--sun);border-color:var(--sun)}
+  .add:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+  .cat-empty{text-align:center;color:var(--muted);padding:30px 0}
+  mark{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
+  .order-bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:14px;background:var(--navy);color:#fff;padding:10px 10px 10px 22px;border-radius:999px;box-shadow:0 18px 40px -12px rgba(20,33,61,.6);max-width:calc(100% - 24px)}
+  .order-bar[hidden]{display:none}
+  .order-bar .btn{padding:10px 18px;font-size:.92rem}
+  .order-clear{background:none;border:0;color:rgba(255,255,255,.7);font:inherit;font-size:.85rem;cursor:pointer;padding:8px}
+  .order-clear:hover{color:#fff}
+
   /* Sectors */
   .sectors-bg{background:var(--sand)}
   .sectors{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
@@ -224,6 +270,9 @@
     .hero-grid{grid-template-columns:1fr;padding:70px 0 80px;gap:40px}
     .hero-art{justify-self:center;max-width:360px}
     .products{grid-template-columns:repeat(2,1fr)}
+    .gallery{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:42%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+    .gallery figure{scroll-snap-align:start}
+    .gallery figure.wide{grid-column:auto;aspect-ratio:3/4}
     .card.feature{grid-row:auto}
     .about,.contact{grid-template-columns:1fr}
     .about{gap:40px}
@@ -244,6 +293,11 @@
     .products{grid-template-columns:1fr}
     .card.feature{grid-column:auto;min-height:340px}
     .card.feature .egg{width:170px;right:-24px;top:-10px}
+    .catalog{padding:24px 18px;border-radius:22px}
+    .cat-block{padding:16px 16px 8px}
+    .order-bar{padding-left:16px;gap:8px;font-size:.88rem}
+    .order-bar .on{white-space:nowrap}
+    .order-bar .ol{display:none}
     form{grid-template-columns:1fr;padding:28px}
     .contact-info{padding:28px}
     .cta-band{padding:36px 28px}
@@ -275,6 +329,10 @@
     <symbol id="p-juice" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 10h14l-2 18H11z"/><path d="M18 10l3-7 3 1"/><path d="M10 16h12"/></g></symbol>
     <symbol id="p-wheat" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M16 29V10"/><path d="M16 10c-3-1-4-4-3-7 3 1 4 4 3 7zM16 10c3-1 4-4 3-7-3 1-4 4-3 7z"/><path d="M16 17c-3 0-5-2-6-5 3 0 5 2 6 5zM16 17c3 0 5-2 6-5-3 0-5 2-6 5zM16 24c-3 0-5-2-6-5 3 0 5 2 6 5zM16 24c3 0 5-2 6-5-3 0-5 2-6 5z"/></g></symbol>
     <symbol id="p-pasta" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 16a11 11 0 0 0 22 0z"/><path d="M8 16c1-6 3-10 3-12M13 16c0-5 1-9 2-12M18 16c0-5 1-9 3-12M23 16c0-4 1-7 2-9"/></g></symbol>
+    <symbol id="p-olive" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="12" cy="19" rx="6" ry="8" transform="rotate(-20 12 19)"/><ellipse cx="22" cy="17" rx="5" ry="7" transform="rotate(20 22 17)"/><path d="M16 9c0-3 2-5 5-6M16 9c-2-2-5-2-7-1"/></g></symbol>
+    <symbol id="p-cold" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 3v26M4.7 9.5l22.6 13M4.7 22.5l22.6-13"/><path d="M12 5l4 3 4-3M12 27l4-3 4 3"/></g></symbol>
+    <symbol id="p-sauce" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M14 3h4v5h-4zM12 8h8l2 5v14a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V13z"/><path d="M10 17h12"/></g></symbol>
+    <symbol id="p-clean" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M11 12h9l2 4v11a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2V16z"/><path d="M13 12V7h6l4-3M19 7h4"/><path d="M25 10l2-1M25 13h3"/></g></symbol>
   </defs>
 </svg>
 
@@ -346,31 +404,41 @@
       <div class="section-head reveal">
         <span class="eyebrow">Productos</span>
         <h2>Todo lo que tu cocina necesita, en un solo proveedor</h2>
-        <p>Trabajamos una amplia gama de alimentación seca y conservas para el canal hostelero, con formatos pensados para uso profesional.</p>
+        <p>Conservas, aceitunas, aceites, especias, legumbres, frutos secos, salsas, refrigerados y hasta limpieza: más de 120 referencias en formatos pensados para uso profesional.</p>
       </div>
 
-      <div class="products">
-        <article class="card feature reveal">
-          <span class="badge">Producto estrella</span>
-          <svg class="egg" viewBox="0 0 200 200" aria-hidden="true">
-            <ellipse cx="110" cy="110" rx="58" ry="78" fill="#6b3fa0" transform="rotate(-25 110 110)"/>
-            <ellipse cx="96" cy="96" rx="16" ry="32" fill="#fff" opacity=".18" transform="rotate(-25 96 96)"/>
-            <path d="M138 40c6-14 22-22 34-18-4 12-16 20-30 22" fill="#5f8d2a"/>
-            <path d="M130 46c4-6 10-10 16-12" stroke="#4d6b1f" stroke-width="5" stroke-linecap="round" fill="none"/>
-          </svg>
-          <h3>Berenjenas de Almagro</h3>
-          <p>Un clásico de La Mancha que no puede faltar en tu barra. Aliñadas, en su punto y listas para servir.</p>
-        </article>
-        <article class="card reveal"><div class="ic t-red"><svg><use href="#p-can"/></svg></div><h3>Conservas</h3><p>Vegetales, pescados y preparados en formatos de hostelería.</p></article>
-        <article class="card reveal"><div class="ic t-olive"><svg><use href="#p-oil"/></svg></div><h3>Aceites</h3><p>Aceite de oliva y de girasol para cocina y fritura.</p></article>
-        <article class="card reveal"><div class="ic t-brown"><svg><use href="#p-nut"/></svg></div><h3>Frutos secos</h3><p>Para aperitivo, repostería y elaboraciones.</p></article>
-        <article class="card reveal"><div class="ic t-amber"><svg><use href="#p-bean"/></svg></div><h3>Legumbres</h3><p>Garbanzos, lentejas, alubias y más, secas o cocidas.</p></article>
-        <article class="card reveal"><div class="ic t-red"><svg><use href="#p-spice"/></svg></div><h3>Especias</h3><p>Condimentos y especias para dar el toque a cada plato.</p></article>
-        <article class="card reveal"><div class="ic t-green"><svg><use href="#p-juice"/></svg></div><h3>Zumos</h3><p>Zumos y néctares para desayunos y menús.</p></article>
-        <article class="card reveal"><div class="ic t-amber"><svg><use href="#p-wheat"/></svg></div><h3>Harinas</h3><p>Harinas para cocina, rebozados y panadería.</p></article>
-        <article class="card reveal"><div class="ic t-blue"><svg><use href="#p-pasta"/></svg></div><h3>Pastas alimenticias</h3><p>Pasta seca en todos los formatos, y mucho más.</p></article>
+      <div class="gallery reveal" aria-label="Fotos de nuestro almacén">
+        <figure class="wide"><img src="img/conservas.jpg" alt="Latas de conservas de pescado: sardinas, mejillones en escabeche, ventresca de atún y filetes de caballa" loading="lazy" width="1000" height="562"><figcaption>Conservas de pescado</figcaption></figure>
+        <figure><img src="img/berenjenas.jpg" alt="Latas grandes de berenjenas de Almagro embuchadas" loading="lazy" width="562" height="1000"><figcaption>Berenjenas de Almagro</figcaption></figure>
+        <figure><img src="img/aceites.jpg" alt="Garrafas de 5 litros de aceite de oliva virgen extra y de girasol alto oleico" loading="lazy" width="562" height="1000"><figcaption>Aceites</figcaption></figure>
+        <figure><img src="img/miel.jpg" alt="Tarros de un kilo de miel multifloral cruda" loading="lazy" width="562" height="1000"><figcaption>Miel</figcaption></figure>
+        <figure><img src="img/frutos-secos.jpg" alt="Bolsas de snacks, cortezas, kikos y frutos secos en la estantería" loading="lazy" width="562" height="1000"><figcaption>Frutos secos y snacks</figcaption></figure>
+        <figure><img src="img/refrigerados.jpg" alt="Cámara con aceitunas, anchoas, cremas y salmón ahumado" loading="lazy" width="562" height="1000"><figcaption>Refrigerados</figcaption></figure>
       </div>
-      <p class="products-note">¿Buscas algo que no ves aquí? <a href="#contacto"><strong>Pregúntanos</strong></a>: seguramente lo tengamos o lo podamos conseguir.</p>
+
+      <div class="catalog reveal" id="catalogo">
+        <div class="cat-head">
+          <div>
+            <h3>Catálogo de productos</h3>
+            <p>Pulsa <b>+</b> en lo que te interese para ir haciendo tu lista y pídenos precio de todo junto.</p>
+          </div>
+          <label class="search">
+            <span class="sr">Buscar producto</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></g></svg>
+            <input id="q" type="search" placeholder="Buscar: atún, pimentón, aceitunas…" autocomplete="off">
+          </label>
+        </div>
+        <div class="chips" id="chips" role="tablist" aria-label="Categorías"></div>
+        <div class="cat-grid" id="cat-grid"></div>
+        <p class="cat-empty" id="cat-empty" hidden>No lo encontramos en la lista, pero <a href="#contacto"><strong>pregúntanos</strong></a>: seguramente lo podamos conseguir.</p>
+        <p class="products-note">Formatos de hostelería. Precios y disponibilidad, consúltanos: <a href="tel:+34917851551"><strong>91 785 15 51</strong></a> · <a href="tel:+34609563868"><strong>609 56 38 68</strong></a></p>
+      </div>
+
+      <div class="order-bar" id="order-bar" hidden>
+        <span class="on"><b id="order-n">0</b> <span class="ol">productos </span>en tu lista</span>
+        <button class="btn btn-sun" type="button" id="order-go">Pedir presupuesto</button>
+        <button class="order-clear" type="button" id="order-clear" aria-label="Vaciar la lista">Vaciar</button>
+      </div>
     </div>
   </section>
 
@@ -444,6 +512,7 @@
         <div class="contact-info reveal">
           <h3>Distribuciones Verano</h3>
           <a class="ci" href="tel:+34917851551"><span class="ic"><svg><use href="#i-phone"/></svg></span><span><small>Teléfono</small><strong>91 785 15 51</strong></span></a>
+          <a class="ci" href="tel:+34609563868"><span class="ic"><svg><use href="#i-phone"/></svg></span><span><small>Móvil</small><strong>609 56 38 68</strong></span></a>
           <a class="ci" href="mailto:oscar.verano@distribucionesverano.es"><span class="ic"><svg><use href="#i-mail"/></svg></span><span><small>Correo</small><strong>oscar.verano@distribucionesverano.es</strong></span></a>
           <a class="ci" href="https://www.google.com/maps/search/?api=1&query=Calle+Carlos+Aurioles+8,+28018+Madrid" target="_blank" rel="noopener"><span class="ic"><svg><use href="#i-pin"/></svg></span><span><small>Dónde estamos</small><strong>C/ Carlos Aurioles 8, Local 1<br>28018 Madrid</strong></span></a>
           <a class="map" href="https://www.google.com/maps/search/?api=1&query=Calle+Carlos+Aurioles+8,+28018+Madrid" target="_blank" rel="noopener" aria-label="Abrir la ubicación en Google Maps">
@@ -502,7 +571,7 @@
       </div>
       <div><h4>Productos</h4><ul><li><a href="#productos">Conservas y aceites</a></li><li><a href="#productos">Berenjenas de Almagro</a></li><li><a href="#productos">Legumbres y frutos secos</a></li><li><a href="#productos">Harinas y pastas</a></li></ul></div>
       <div><h4>Especialistas en</h4><ul><li><a href="#sectores">Colectividades</a></li><li><a href="#sectores">Restauración</a></li><li><a href="#sectores">Escuelas infantiles</a></li></ul></div>
-      <div><h4>Contacto</h4><ul><li><a href="tel:+34917851551">91 785 15 51</a></li><li><a href="mailto:oscar.verano@distribucionesverano.es">Escríbenos</a></li><li>C/ Carlos Aurioles 8, Local 1<br>28018 Madrid</li></ul></div>
+      <div><h4>Contacto</h4><ul><li><a href="tel:+34917851551">91 785 15 51</a></li><li><a href="tel:+34609563868">609 56 38 68</a></li><li><a href="mailto:oscar.verano@distribucionesverano.es">Escríbenos</a></li><li>C/ Carlos Aurioles 8, Local 1<br>28018 Madrid</li></ul></div>
     </div>
     <div class="legal">
       <span>© <span id="y"></span> Distribuciones Verano</span>
@@ -534,6 +603,123 @@
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), {threshold:.12});
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // ===== Catálogo =====
+  // [nombre, formato]
+  const CATS = [
+    {id:'pescado', name:'Conservas de pescado', icon:'p-can', tone:'t-blue', items:[
+      ['Gildas','tarrina 1,7 kg'],['Anchoas mariposa en salazón, limpias','tarrina 50 p'],['Ventresca de atún claro en aceite','lata 1 kg'],
+      ['Bonito del norte en escabeche, tronco','lata 2,5 kg'],['Mejillón gordo Balea','lata 700 g · 20-30 p'],['Mejillones en escabeche','lata 1 kg · 60/80 p'],
+      ['Filetes de caballa del sur','lata 1 kg'],['Filetes de anchoa','lata 1 kg'],['Atún en aceite','bolsa 1 kg'],['Sardinillas','lata 1 kg'],
+      ['Boquerón aliñado','tarrina 700 g']]},
+    {id:'vegetales', name:'Conservas vegetales', icon:'p-can', tone:'t-green', items:[
+      ['Espárragos 17/24','lata 1 kg'],['Espárragos blancos 17/24','lata 1 kg'],['Tallos de espárrago','lata 3 kg'],['Tomate frito casero','lata 3 kg'],
+      ['Tomate triturado','lata 5 kg'],['Tomate triturado en porciones','30 × 25 g'],['Tomate pera','lata 5 kg'],['Judías verdes','lata 3 kg'],
+      ['Corazones de alcachofa en cuartos','lata 3 kg'],['Pimiento del piquillo extra','lata 3 kg'],['Guisantes','lata 3 kg'],['Guisantes','lata 1/2'],
+      ['Champiñón laminado','lata 3 kg'],['Pimiento morrón','lata 1/2'],['Pimiento morrón en tiras','lata 3 kg'],['Maíz dulce','lata 3 kg'],
+      ['Habitas mini en aceite de oliva','lata 420 g'],['Pimiento choricero','frasco 185 g']]},
+    {id:'aceitunas', name:'Aceitunas y encurtidos', icon:'p-olive', tone:'t-olive', items:[
+      ['Berenjenas de Almagro embuchadas','lata'],['Berenjenas aliñadas pequeñas','lata 5 kg'],['Berenjenas en trozo','frasco 2,5 kg'],
+      ['Aceituna manzanilla 200','garrafa 4,5 kg'],['Aceitunas Camporreal','garrafa 4,5 kg'],['Aceitunas mezcla','garrafa 4,5 kg'],
+      ['Aceitunas sabor berenjena','garrafa 4,5 kg'],['Aceitunas de Jaén','garrafa 3 kg'],['Aceituna gordal sabor berenjena','garrafa 2,5 kg'],
+      ['Aceituna gordal deshuesada verde','garrafa 4,5 kg'],['Aceitunas negras deshuesadas','lata 4 kg'],['Mojo picón','garrafa 4,5 kg'],
+      ['Altramuces','bolsa 2 kg'],['Guindillas en vinagre','galón 2,5 kg'],['Banderillas picantes','cubo 3 kg'],
+      ['Piparra vasca Sarasa','2 kg'],['Piparra vasca','frasco 300 g']]},
+    {id:'aceites', name:'Aceites y vinagres', icon:'p-oil', tone:'t-amber', items:[
+      ['Aceite de oliva virgen extra','garrafa 5 L'],['Aceite de girasol','garrafa 25 L'],['Aceite de girasol alto oleico','garrafa 25 L'],
+      ['Aceite de oliva virgen extra en monodosis','caja 168 × 10 ml'],['Vinagre','garrafa 5 L'],['Vinagre en monodosis','caja 400 ud']]},
+    {id:'especias', name:'Especias', icon:'p-spice', tone:'t-red', items:[
+      ['Orégano','bote 1 kg'],['Curry','bote 1 kg'],['Cúrcuma','bote 1 kg'],['Ajo granulado','bote 1 kg'],['Pimentón dulce de la Vera','bote 1 kg'],
+      ['Pimentón picante','bote 1 kg'],['Escamas de pimentón','30 g'],['Colorante alimentario','bote 1 kg'],['Comino en grano','bote 1 kg'],
+      ['Comino molido','bote 1 kg'],['Pimientas','bote 1 kg'],['Cayena en rama','bote 1 kg'],['Cayena ojo de pájaro','bote 1 kg'],['Laurel','bote 1 kg'],
+      ['Canela en rama','bote 1 kg'],['Canela molida','bote 1 kg'],['Anís en grano','bote 1 kg'],['Azafrán en rama','0,25 g'],['Otras especias','consultar']]},
+    {id:'legumbres', name:'Legumbres, arroces y pastas', icon:'p-bean', tone:'t-brown', items:[
+      ['Garbanzos','1 kg'],['Lentejas','1 kg'],['Judías blancas','1 kg'],['Judías pintas','1 kg'],['Judión de León','1 kg'],
+      ['Arroz extra valenciano','1 kg'],['Arroz vaporizado largo','1 kg'],['Arroz vaporizado','saco 5 kg'],['Pastas alimenticias Romero (macarrón, espagueti…)','bolsa 5 kg'],
+      ['Pasta hélices vegetales','saco 5 kg']]},
+    {id:'snacks', name:'Frutos secos y aperitivos', icon:'p-nut', tone:'t-brown', items:[
+      ['Almendras crudas repeladas','1 kg'],['Almendras tostadas con piel','1 kg'],['Pistachos','1 kg'],['Nueces peladas mariposa','1 kg'],
+      ['Panchitos pelados Virginia','1 kg'],['Kiko gordo','1 kg'],['Revuelto económico','1 kg'],['Torreznos adobados','bolsa 1 kg'],
+      ['Cortezas de jamón','bolsa 1/2 kg'],['Bolas de queso','bolsa 1/2 kg'],['Patata frita artesana de sartén','caja 2 kg'],['Cebolla frita','1 kg'],
+      ['Gominolas','1 kg']]},
+    {id:'despensa', name:'Salsas, harinas y despensa', icon:'p-sauce', tone:'t-amber', items:[
+      ['Mahonesa','cubo 4 kg'],['Mostaza con miel asturiana','bote 1 kg'],['Mostaza de Dijon / antigua','frasco'],['Caldos en polvo (verdura, carne, pollo, pescado)','bote 1 kg'],
+      ['Siropes variados','bote 1 L'],['Nata para cocinar','1 L'],['Cebolla caramelizada en aceite de oliva','frasco 300 g'],
+      ['Harina de trigo','1 kg'],['Harina especial fritura (de Sevilla)','saco 5 kg'],['Pan rallado','saco 5 kg'],['Panko (pan rallado japonés)','saco 3 kg'],
+      ['Sal fina / gorda','1 kg'],['Sal Maldon','cubo 1,5 kg'],['Queso rallado','1 kg'],['Margarina','1 kg'],['Azúcar glas','1 kg'],
+      ['Cobertura de chocolate negro','1 kg'],['Gelatina neutra','caja 12 láminas'],['Miel pura de la Alcarria','1 kg'],['Miel multifloral cruda','tarro 1 kg'],
+      ['Mermelada en porciones','caja 80 ud'],['Mantequilla en porciones','caja 100 ud']]},
+    {id:'refrigerados', name:'Refrigerados', icon:'p-cold', tone:'t-blue', items:[
+      ['Salmón noruego ahumado','pieza'],['Cremas Fribar','caja'],['Aceitunas a granel','tarrina'],['Filetes de anchoa en aceite de oliva','lata']]},
+    {id:'limpieza', name:'Limpieza y menaje', icon:'p-clean', tone:'t-green', items:[
+      ['Lavavajillas para máquina','garrafa 10 L'],['Abrillantador para máquina','garrafa 10 L'],['Gel de manos','garrafa 10 L'],
+      ['Papel film','rollo 300 m'],['Papel de aluminio','rollo 300 m']]}
+  ];
+
+  const $ = id => document.getElementById(id);
+  const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+  const total = CATS.reduce((n,c) => n + c.items.length, 0);
+  let cat = 'all', order = [];
+  try { order = JSON.parse(localStorage.getItem('dv-lista') || '[]'); } catch {}
+
+  const hl = (txt, q) => {
+    if (!q) return esc(txt);
+    const i = norm(txt).indexOf(q);
+    return i < 0 ? esc(txt) : esc(txt.slice(0,i)) + '<mark>' + esc(txt.slice(i, i+q.length)) + '</mark>' + esc(txt.slice(i+q.length));
+  };
+
+  function renderChips(){
+    $('chips').innerHTML = [{id:'all', name:'Todo', n:total}, ...CATS.map(c => ({id:c.id, name:c.name, n:c.items.length}))]
+      .map(c => `<button class="chip" role="tab" type="button" data-cat="${c.id}" aria-selected="${c.id===cat}">${esc(c.name)}<span>${c.n}</span></button>`).join('');
+  }
+
+  function renderCatalog(){
+    const q = norm($('q').value.trim());
+    let shown = 0;
+    $('cat-grid').innerHTML = CATS.filter(c => cat==='all' || c.id===cat).map(c => {
+      const items = c.items.filter(([n,f]) => !q || norm(n+' '+f+' '+c.name).includes(q));
+      if (!items.length) return '';
+      shown += items.length;
+      return `<section class="cat-block"><h4><i class="${c.tone}"><svg><use href="#${c.icon}"/></svg></i>${esc(c.name)}<small>${items.length}</small></h4><ul>` +
+        items.map(([n,f]) => {
+          const key = n + ' (' + f + ')', on = order.includes(key);
+          return `<li><span class="nm">${hl(n,q)}<span class="fm">${esc(f)}</span></span><button class="add" type="button" data-key="${esc(key)}" aria-pressed="${on}" aria-label="${on?'Quitar de':'Añadir a'} mi lista: ${esc(n)}">${on?'✓':'+'}</button></li>`;
+        }).join('') + '</ul></section>';
+    }).join('');
+    $('cat-empty').hidden = shown > 0;
+  }
+
+  function renderOrder(){
+    $('order-n').textContent = order.length;
+    $('order-bar').hidden = order.length === 0;
+    try { localStorage.setItem('dv-lista', JSON.stringify(order)); } catch {}
+  }
+
+  $('chips').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    cat = b.dataset.cat; renderChips(); renderCatalog();
+  });
+  $('q').addEventListener('input', () => { if ($('q').value && cat !== 'all') { cat = 'all'; renderChips(); } renderCatalog(); });
+  $('cat-grid').addEventListener('click', e => {
+    const b = e.target.closest('.add'); if (!b) return;
+    const k = b.dataset.key;
+    order = order.includes(k) ? order.filter(x => x !== k) : [...order, k];
+    const on = order.includes(k);
+    b.setAttribute('aria-pressed', on); b.textContent = on ? '✓' : '+';
+    b.setAttribute('aria-label', (on ? 'Quitar de' : 'Añadir a') + ' mi lista: ' + k);
+    renderOrder();
+  });
+  $('order-clear').addEventListener('click', () => { order = []; renderOrder(); renderCatalog(); });
+  $('order-go').addEventListener('click', () => {
+    const m = $('f-msg');
+    const list = 'Me interesa recibir precio de:\n' + order.map(x => '- ' + x).join('\n');
+    m.value = m.value.trim() ? m.value.trim() + '\n\n' + list : list;
+    $('contacto').scrollIntoView({behavior:'smooth'});
+    setTimeout(() => $('f-name').focus({preventScroll:true}), 600);
+  });
+
+  renderChips(); renderCatalog(); renderOrder();
 
   // Formulario -> abre el correo con el mensaje montado
   document.getElementById('form').addEventListener('submit', e => {
