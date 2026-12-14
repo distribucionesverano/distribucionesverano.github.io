@@ -67,7 +67,9 @@
   header.scrolled{border-color:var(--line)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:74px}
   .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
-  .logo-mark{width:42px;height:42px;flex:none}
+  .logo-img{height:56px;width:auto;display:block}
+  .logo-foot{display:inline-block;background:var(--cream);border-radius:16px;padding:10px 14px}
+  .logo-foot .logo-img{height:64px}
   .logo-text{font-family:Fraunces,Georgia,serif;font-weight:700;color:var(--navy);line-height:1;font-size:1.15rem}
   .logo-text small{display:block;font-family:Inter,sans-serif;font-weight:600;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
   .menu{display:flex;align-items:center;gap:30px;list-style:none}
@@ -171,6 +173,9 @@
   .cat-block h4{display:flex;align-items:center;gap:10px;font-family:Fraunces,Georgia,serif;font-size:1.2rem;color:var(--navy);margin-bottom:10px}
   .cat-block h4 i{font-style:normal;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none}
   .cat-block h4 i svg{width:20px;height:20px}
+  .cat-toggle{all:unset;display:flex;align-items:center;gap:10px;width:100%;cursor:default}
+  .cat-toggle span{flex:1}
+  .cat-toggle .chev{display:none}
   .cat-block h4 small{margin-left:auto;font-family:Inter,sans-serif;font-size:.78rem;font-weight:600;color:var(--muted)}
   .cat-block ul{list-style:none}
   .cat-block li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px dashed var(--line);font-size:.94rem}
@@ -231,6 +236,11 @@
   .map svg{position:absolute;inset:0;width:100%;height:100%}
   .map-cta{position:absolute;left:14px;bottom:14px;background:#fff;color:var(--navy);font-weight:600;font-size:.9rem;padding:9px 14px;border-radius:999px;transition:background .2s}
   .map:hover .map-cta{background:var(--sun)}
+  .hp{display:none}
+  .ok{grid-column:1/-1;display:none;gap:6px;background:#e0f2e9;color:#14532d;border-radius:14px;padding:18px;font-size:.95rem}
+  .ok.show{display:grid}
+  .ok strong{font-size:1.05rem}
+  form .btn[disabled]{opacity:.6;cursor:wait}
   .sent{grid-column:1/-1;display:none;background:var(--sand);border-radius:14px;padding:18px;font-size:.95rem}
   .sent.show{display:grid;gap:10px}
   .sent pre{white-space:pre-wrap;font:inherit;background:#fff;border-radius:10px;padding:12px;max-height:200px;overflow:auto}
@@ -304,6 +314,73 @@
     .foot{grid-template-columns:1fr}
     .hero-ctas .btn{width:100%;justify-content:center}
   }
+
+  /* ===== Ajustes móvil ===== */
+  @media (max-width:720px){
+    .nav{height:66px}
+    .logo-img{height:44px}
+    .menu{inset:66px 0 auto 0}
+    .section{padding:56px 0}
+    section{scroll-margin-top:70px}
+    .section-head{margin-bottom:30px}
+    .section-head h2{margin:10px 0 12px}
+    .section-head p{font-size:1rem}
+
+    .hero-grid{padding:44px 0 48px;gap:28px}
+    .hero h1{margin:12px 0 16px}
+    .hero p.lead{font-size:1.05rem}
+    .hero-ctas{margin-top:24px}
+    .hero-tags{margin-top:24px;gap:8px}
+    .hero-tags span{font-size:.8rem;padding:6px 12px}
+    .hero-art{max-width:230px}
+
+    .strip-item{padding:16px 4px;gap:14px}
+    .strip-item .ic{width:40px;height:40px}
+
+    .gallery{margin-bottom:36px;grid-auto-columns:46%}
+
+    .catalog{padding:20px 14px}
+    .cat-head{margin-bottom:16px}
+    .cat-head h3{font-size:1.5rem}
+    .search{min-width:0;flex:1 1 100%}
+    .chips{margin-bottom:18px}
+    .cat-grid{columns:1}
+    .cat-block{margin-bottom:10px;padding:0;background:#fff}
+    .cat-block h4{margin:0;font-size:1.05rem}
+    .cat-toggle{cursor:pointer;padding:14px;box-sizing:border-box;border-radius:18px}
+    .cat-toggle:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
+    .cat-toggle .chev{display:block;width:10px;height:10px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:-4px 4px 0 6px;transition:transform .2s}
+    .cat-block:not(.closed) .chev{transform:rotate(-135deg);margin-top:4px}
+    .cat-block ul{padding:0 14px 6px}
+    .cat-block.closed ul{display:none}
+    .cat-block li{padding:8px 0}
+
+    .sector{display:flex;align-items:stretch}
+    .sector-top{height:auto;width:84px;flex:none}
+    .sector-top svg{width:44px;height:44px}
+    .sector-body{padding:18px}
+    .sector h3{font-size:1.25rem;margin-bottom:4px}
+    .sectors{gap:12px}
+
+    .about{gap:28px}
+    .about-visual{aspect-ratio:16/9;border-radius:22px}
+    .about-visual .big{font-size:1.8rem;padding:20px}
+    .steps{margin-top:22px;gap:14px}
+
+    .cta-band h2{font-size:1.5rem}
+    .cta-band .btn{width:100%;justify-content:center}
+
+    .contact{gap:18px}
+    .contact-info{gap:18px}
+    .contact-info h3,form h3{font-size:1.35rem}
+    .map,.map svg{min-height:150px}
+    form{gap:14px}
+
+    footer{margin-top:56px;padding:40px 0 24px}
+    .foot{grid-template-columns:1fr 1fr;gap:28px 20px}
+    .foot > div:first-child,.foot > div:last-child{grid-column:1/-1}
+    .legal{margin-top:28px}
+  }
 </style>
 </head>
 <body>
@@ -338,9 +415,8 @@
 
 <header id="top">
   <div class="wrap nav">
-    <a class="logo" href="#top" aria-label="Distribuciones Verano, inicio">
-      <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#14213d"/><use href="#i-sun" x="8" y="8" width="48" height="48"/></svg>
-      <span class="logo-text"><small>Distribuciones</small>Verano</span>
+    <a class="logo" href="#top" aria-label="Distribuciones Verano, volver al inicio">
+      <img class="logo-img" src="img/logo.png" alt="Distribuciones Verano" width="466" height="200">
     </a>
     <button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
       <svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -532,19 +608,25 @@
 
         <form id="form" class="reveal" novalidate>
           <h3>Escríbenos</h3>
-          <p class="sub">Rellena el formulario y te preparamos el mensaje para que nos lo envíes por correo.</p>
+          <p class="sub">Rellena el formulario y nos llegará al momento. Te contestamos lo antes posible.</p>
           <div class="field"><label for="f-name">Nombre</label><input id="f-name" name="nombre" autocomplete="name" required></div>
           <div class="field"><label for="f-biz">Empresa / negocio</label><input id="f-biz" name="empresa" autocomplete="organization"></div>
           <div class="field"><label for="f-phone">Teléfono</label><input id="f-phone" name="telefono" type="tel" autocomplete="tel"></div>
-          <div class="field"><label for="f-type">Tipo de negocio</label>
+          <div class="field"><label for="f-email">Correo electrónico</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+          <div class="field full"><label for="f-type">Tipo de negocio</label>
             <select id="f-type" name="tipo">
               <option>Restauración</option><option>Colectividad</option><option>Escuela infantil</option><option>Otro</option>
             </select>
           </div>
           <div class="field full"><label for="f-msg">¿Qué necesitas?</label><textarea id="f-msg" name="mensaje" required placeholder="Productos, cantidades aproximadas, frecuencia de entrega…"></textarea></div>
-          <button class="btn btn-sun" type="submit">Preparar mensaje <svg><use href="#i-arrow"/></svg></button>
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn btn-sun" type="submit" id="f-send">Enviar mensaje <svg><use href="#i-arrow"/></svg></button>
+          <div class="ok" id="ok" role="status" tabindex="-1">
+            <strong>¡Mensaje enviado!</strong>
+            <span>Gracias. Lo hemos recibido y te contestamos lo antes posible. Si es urgente, llámanos al 91 785 15 51 o al 609 56 38 68.</span>
+          </div>
           <div class="sent" id="sent" role="status">
-            <strong>Tu mensaje está listo. Envíalo a oscar.verano@distribucionesverano.es</strong>
+            <strong id="sent-title">Tu mensaje está listo. Envíalo a oscar.verano@distribucionesverano.es</strong>
             <pre id="sent-text"></pre>
             <div class="row">
               <a class="btn btn-sun" id="sent-mail" href="#">Abrir mi correo</a>
@@ -552,7 +634,7 @@
             </div>
             <span>O llámanos al 91 785 15 51.</span>
           </div>
-          <p class="form-note">Usaremos tus datos solo para responder a tu consulta.</p>
+          <p class="form-note">Indica al menos un teléfono o un correo para poder contestarte. Usaremos tus datos solo para responder a tu consulta.</p>
         </form>
       </div>
     </div>
@@ -563,9 +645,8 @@
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="logo" href="#top">
-          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1f3160"/><use href="#i-sun" x="8" y="8" width="48" height="48"/></svg>
-          <span class="logo-text"><small>Distribuciones</small>Verano</span>
+        <a class="logo logo-foot" href="#top" aria-label="Distribuciones Verano, volver al inicio">
+          <img class="logo-img" src="img/logo.png" alt="Distribuciones Verano" width="466" height="200" loading="lazy">
         </a>
         <p class="foot-about">Almacén, distribución y venta directa. Especialistas en distribuciones hosteleras.</p>
       </div>
@@ -587,6 +668,13 @@
   // Cabecera con borde al hacer scroll
   const header = document.querySelector('header');
   addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 10), {passive:true});
+
+  // Logo y enlaces a #top: subir arriba del todo (la cabecera es fija y el navegador no se movía)
+  document.querySelectorAll('a[href="#top"]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    scrollTo({top:0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  }));
 
   // Menú móvil
   const burger = document.querySelector('.burger'), menu = document.getElementById('menu');
@@ -674,6 +762,10 @@
       .map(c => `<button class="chip" role="tab" type="button" data-cat="${c.id}" aria-selected="${c.id===cat}">${esc(c.name)}<span>${c.n}</span></button>`).join('');
   }
 
+  const mq = matchMedia('(max-width: 720px)'), isMobile = () => mq.matches;
+  const opened = new Set();
+  mq.addEventListener('change', () => renderCatalog());
+
   function renderCatalog(){
     const q = norm($('q').value.trim());
     let shown = 0;
@@ -681,7 +773,8 @@
       const items = c.items.filter(([n,f]) => !q || norm(n+' '+f+' '+c.name).includes(q));
       if (!items.length) return '';
       shown += items.length;
-      return `<section class="cat-block"><h4><i class="${c.tone}"><svg><use href="#${c.icon}"/></svg></i>${esc(c.name)}<small>${items.length}</small></h4><ul>` +
+      const open = !isMobile() || q || cat !== 'all' || opened.has(c.id);
+      return `<section class="cat-block${open ? '' : ' closed'}"><h4><button class="cat-toggle" type="button" data-id="${c.id}" aria-expanded="${!!open}"><i class="${c.tone}"><svg><use href="#${c.icon}"/></svg></i><span>${esc(c.name)}</span><small>${items.length}</small><b class="chev" aria-hidden="true"></b></button></h4><ul>` +
         items.map(([n,f]) => {
           const key = n + ' (' + f + ')', on = order.includes(key);
           return `<li><span class="nm">${hl(n,q)}<span class="fm">${esc(f)}</span></span><button class="add" type="button" data-key="${esc(key)}" aria-pressed="${on}" aria-label="${on?'Quitar de':'Añadir a'} mi lista: ${esc(n)}">${on?'✓':'+'}</button></li>`;
@@ -702,6 +795,14 @@
   });
   $('q').addEventListener('input', () => { if ($('q').value && cat !== 'all') { cat = 'all'; renderChips(); } renderCatalog(); });
   $('cat-grid').addEventListener('click', e => {
+    const t = e.target.closest('.cat-toggle');
+    if (t) {
+      if (!isMobile()) return;
+      const blk = t.closest('.cat-block'), willOpen = blk.classList.contains('closed');
+      blk.classList.toggle('closed', !willOpen); t.setAttribute('aria-expanded', willOpen);
+      willOpen ? opened.add(t.dataset.id) : opened.delete(t.dataset.id);
+      return;
+    }
     const b = e.target.closest('.add'); if (!b) return;
     const k = b.dataset.key;
     order = order.includes(k) ? order.filter(x => x !== k) : [...order, k];
@@ -721,22 +822,63 @@
 
   renderChips(); renderCatalog(); renderOrder();
 
-  // Formulario -> abre el correo con el mensaje montado
-  document.getElementById('form').addEventListener('submit', e => {
-    e.preventDefault();
-    const f = e.target;
-    if (!f.nombre.value.trim() || !f.mensaje.value.trim()) {
-      (f.nombre.value.trim() ? f.mensaje : f.nombre).focus();
-      return;
-    }
-    const body = `Nombre: ${f.nombre.value}\nEmpresa: ${f.empresa.value}\nTeléfono: ${f.telefono.value}\nTipo de negocio: ${f.tipo.value}\n\n${f.mensaje.value}`;
-    document.getElementById('sent-text').textContent = body;
-    document.getElementById('sent-mail').href = 'mailto:oscar.verano@distribucionesverano.es'
+  // ===== Formulario =====
+  // Clave pública de Web3Forms (https://web3forms.com). Si está vacía, el formulario prepara el mensaje para enviarlo por correo.
+  const WEB3FORMS_KEY = '';
+
+  const showFallback = (f, body, failed) => {
+    $('sent-title').textContent = failed
+      ? 'No hemos podido enviarlo ahora mismo. Mándanoslo tú a oscar.verano@distribucionesverano.es'
+      : 'Tu mensaje está listo. Envíalo a oscar.verano@distribucionesverano.es';
+    $('sent-text').textContent = body;
+    $('sent-mail').href = 'mailto:oscar.verano@distribucionesverano.es'
       + '?subject=' + encodeURIComponent('Solicitud de presupuesto · ' + f.nombre.value)
       + '&body=' + encodeURIComponent(body);
-    const s = document.getElementById('sent');
-    s.classList.add('show');
-    s.scrollIntoView({block:'nearest'});
+    $('sent').classList.add('show');
+    $('sent').scrollIntoView({block:'nearest'});
+  };
+
+  ['f-phone','f-email'].forEach(id => $(id).addEventListener('input', () => $('f-phone').setCustomValidity('')));
+
+  $('form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = e.target;
+    const need = !f.nombre.value.trim() ? f.nombre
+      : (!f.telefono.value.trim() && !f.email.value.trim()) ? f.telefono
+      : (f.email.value.trim() && !f.email.checkValidity()) ? f.email
+      : !f.mensaje.value.trim() ? f.mensaje : null;
+    if (need) {
+      if (need === f.telefono) need.setCustomValidity('Indica un teléfono o un correo');
+      need.focus(); need.reportValidity(); return;
+    }
+    if (f.botcheck.checked) return;
+
+    const body = `Nombre: ${f.nombre.value}\nEmpresa: ${f.empresa.value}\nTeléfono: ${f.telefono.value}\nCorreo: ${f.email.value}\nTipo de negocio: ${f.tipo.value}\n\n${f.mensaje.value}`;
+    $('ok').classList.remove('show'); $('sent').classList.remove('show');
+    if (!WEB3FORMS_KEY) { showFallback(f, body, false); return; }
+
+    const btn = $('f-send'), label = btn.innerHTML;
+    btn.disabled = true; btn.textContent = 'Enviando…';
+    try {
+      const data = {
+        access_key: WEB3FORMS_KEY,
+        subject: 'Nueva solicitud web · ' + f.nombre.value + (f.empresa.value ? ' (' + f.empresa.value + ')' : ''),
+        from_name: 'Web Distribuciones Verano',
+        nombre: f.nombre.value, empresa: f.empresa.value, telefono: f.telefono.value,
+        tipo_de_negocio: f.tipo.value, mensaje: f.mensaje.value, botcheck: false
+      };
+      if (f.email.value.trim()) { data.email = f.email.value.trim(); data.replyto = f.email.value.trim(); }
+      const r = await fetch('https://api.web3forms.com/submit', {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body: JSON.stringify(data)});
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.success) throw new Error(j.message || r.status);
+      f.reset();
+      order = []; renderOrder(); renderCatalog();
+      $('ok').classList.add('show'); $('ok').focus();
+    } catch (err) {
+      showFallback(f, body, true);
+    } finally {
+      btn.disabled = false; btn.innerHTML = label;
+    }
   });
   document.getElementById('sent-copy').addEventListener('click', async ev => {
     const b = ev.currentTarget;
