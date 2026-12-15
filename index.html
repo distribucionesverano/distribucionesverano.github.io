@@ -258,6 +258,9 @@
   textarea{min-height:130px;resize:vertical}
   form .btn{justify-self:start;border:0}
   .form-note{grid-column:1/-1;font-size:.8rem;color:var(--muted)}
+  .form-note a,.consent a{color:inherit;text-decoration:underline}
+  .consent{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:.88rem;color:var(--muted);cursor:pointer;line-height:1.45}
+  .consent input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:var(--navy)}
 
   /* Footer */
   footer{background:#0e172c;color:rgba(255,255,255,.7);padding:60px 0 30px;margin-top:110px}
@@ -622,6 +625,7 @@
             </select>
           </div>
           <div class="field full"><label for="f-msg">¿Qué necesitas?</label><textarea id="f-msg" name="mensaje" required placeholder="Productos, cantidades aproximadas, frecuencia de entrega…"></textarea></div>
+          <label class="consent full" for="f-ok"><input type="checkbox" id="f-ok" name="privacidad" required> <span>He leído la <a href="legal.html#privacidad" target="_blank" rel="noopener">política de privacidad</a> y acepto que usen mis datos para responder a mi consulta.</span></label>
           <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="btn btn-sun" type="submit" id="f-send">Enviar mensaje <svg><use href="#i-arrow"/></svg></button>
           <div class="ok" id="ok" role="status" tabindex="-1">
@@ -637,7 +641,7 @@
             </div>
             <span>O llámanos al 91 785 15 51.</span>
           </div>
-          <p class="form-note">Indica al menos un teléfono o un correo para poder contestarte. Usaremos tus datos solo para responder a tu consulta.</p>
+          <p class="form-note">Indica al menos un teléfono o un correo para poder contestarte. Responsable: Óscar Verano Arroyo (Distribuciones Verano). Finalidad: responder a tu consulta. No cedemos tus datos a terceros. Puedes acceder a ellos, corregirlos o borrarlos escribiéndonos. <a href="legal.html#privacidad" target="_blank" rel="noopener">Más información</a>.</p>
         </form>
       </div>
     </div>
@@ -659,7 +663,7 @@
     </div>
     <div class="legal">
       <span>© <span id="y"></span> Distribuciones Verano</span>
-      <span><a href="https://www.distribucionesverano.es/normativalssi/">Aviso legal (LSSI)</a> · <a href="#">Privacidad</a> · <a href="#">Cookies</a></span>
+      <span><a href="legal.html#aviso-legal">Aviso legal</a> · <a href="legal.html#privacidad">Privacidad</a> · <a href="legal.html#cookies">Cookies</a></span>
     </div>
   </div>
 </footer>
@@ -841,6 +845,7 @@
     $('sent').scrollIntoView({block:'nearest'});
   };
 
+  $('f-ok').addEventListener('change', () => $('f-ok').setCustomValidity(''));
   ['f-phone','f-email'].forEach(id => $(id).addEventListener('input', () => $('f-phone').setCustomValidity('')));
 
   $('form').addEventListener('submit', async e => {
@@ -849,9 +854,11 @@
     const need = !f.nombre.value.trim() ? f.nombre
       : (!f.telefono.value.trim() && !f.email.value.trim()) ? f.telefono
       : (f.email.value.trim() && !f.email.checkValidity()) ? f.email
-      : !f.mensaje.value.trim() ? f.mensaje : null;
+      : !f.mensaje.value.trim() ? f.mensaje
+      : !f.privacidad.checked ? f.privacidad : null;
     if (need) {
       if (need === f.telefono) need.setCustomValidity('Indica un teléfono o un correo');
+      if (need === f.privacidad) need.setCustomValidity('Marca la casilla para poder enviar el mensaje');
       need.focus(); need.reportValidity(); return;
     }
     if (f.botcheck.checked) return;
